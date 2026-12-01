@@ -37,6 +37,13 @@ app.post ('/transacoes', (req,res) => {
     if(!descricao || !valor || !tipo ) {
         return res.status(400).json({ erro: 'descricao, valor e tipo são obrigatórios'})
     }
+
+    if(tipo !== 'receita' && tipo !== 'despesa'){
+        return res.status(400).json({ erro:
+            'tipo deve ser receita ou despesa!'
+        })
+    }
+
     const info = db.prepare('INSERT INTO transacoes (descricao, valor, tipo) VALUES (?, ?, ?)').run(descricao, valor, tipo)
     const nova = {id: info.lastInsertRowid, descricao, valor, tipo}
     res.status(201).json(nova)
