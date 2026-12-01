@@ -44,6 +44,12 @@ app.post ('/transacoes', (req,res) => {
         })
     }
 
+    if(valor <= 0 || typeof valor !== 'number'){
+        return res.status(400).json({ erro:
+            'Valor deve ser um número maior que 0'
+        })
+    }
+
     const info = db.prepare('INSERT INTO transacoes (descricao, valor, tipo) VALUES (?, ?, ?)').run(descricao, valor, tipo)
     const nova = {id: info.lastInsertRowid, descricao, valor, tipo}
     res.status(201).json(nova)
