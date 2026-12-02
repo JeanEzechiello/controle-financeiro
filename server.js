@@ -75,11 +75,12 @@ app.delete('/transacoes/:id', (req,res) => {
 app.put('/transacoes/:id', (req,res) => {
     const id = Number(req.params.id)
     const {descricao, valor, tipo} = req.body
-    if (!descricao || !valor || !tipo) {
-        return res.status(400).json({
-            erro: 'descricao, valor e tipo são obrigatórios'
-        })
-     }
+
+    const erro = validarTransacao(descricao, valor, tipo)
+    if(erro){
+        return res.status(400).json({ erro })
+    }
+   
     const info = db.prepare('UPDATE transacoes SET descricao = ?, valor = ?, tipo = ? WHERE id = ?').run(descricao, valor, tipo, id)
 
     if(info.changes === 0) {
