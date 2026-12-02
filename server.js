@@ -14,6 +14,24 @@ const port = 3000
 
 app.use(express.json())
 
+function validarTransacao(descricao, valor, tipo){
+
+    if(!descricao || !valor || !tipo ) {
+        return 'descricao, valor e tipo são obrigatórios';
+    }
+
+    if(tipo !== 'receita' && tipo !== 'despesa'){
+        return 'tipo deve ser receita ou despesa!';
+        
+    }
+
+    if(valor <= 0 || typeof valor !== 'number'){
+        return 'Valor deve ser um número maior que 0';
+    }
+
+    return null;
+}
+
 app.get('/', (req, res) => {
     res.send('Olá controle financeiro!')
 })
@@ -34,20 +52,10 @@ app.get('/transacoes/:id', (req, res) => {
 app.post ('/transacoes', (req,res) => {
    
     const {descricao, valor, tipo} = req.body
-    if(!descricao || !valor || !tipo ) {
-        return res.status(400).json({ erro: 'descricao, valor e tipo são obrigatórios'})
-    }
 
-    if(tipo !== 'receita' && tipo !== 'despesa'){
-        return res.status(400).json({ erro:
-            'tipo deve ser receita ou despesa!'
-        })
-    }
-
-    if(valor <= 0 || typeof valor !== 'number'){
-        return res.status(400).json({ erro:
-            'Valor deve ser um número maior que 0'
-        })
+    const erro = validarTransacao(descricao, valor, tipo)
+    if(erro){
+        return res.status(400).json({ erro })
     }
 
     const info = db.prepare('INSERT INTO transacoes (descricao, valor, tipo) VALUES (?, ?, ?)').run(descricao, valor, tipo)
