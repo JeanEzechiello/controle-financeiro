@@ -61,12 +61,15 @@ node server.js
 - `200` OK (GET e PUT)
 - `201` Transação criada (POST)
 - `204` Transação removida (DELETE)
-- `400` Dados obrigatórios ausentes (`descricao`, `valor` e `tipo`)
+- `400` Dados inválidos:
+  - `descricao`, `valor` e `tipo` são obrigatórios
+  - `tipo` deve ser `receita` ou `despesa`
+  - `valor` deve ser um número maior que 0
 - `404` Transação não encontrada
 
 ## Próximos passos
 
-- [ ] Validar `tipo` (apenas `receita` ou `despesa`) e `valor` positivo
+- [x] Validar `tipo` (apenas `receita` ou `despesa`) e `valor` positivo
 - [x] Trocar o array por um banco de dados (SQLite)
 - [ ] Autenticação de usuários (login com JWT)
 - [ ] Front-end consumindo a API
