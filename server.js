@@ -9,6 +9,14 @@ db.exec(`
     tipo TEXT NOT NULL
     )
     `)
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS usuarios(
+    id INTEGER PRIMARY KEY AUTOINCREMENT, 
+    email TEXT NOT NULL UNIQUE,
+    senha TEXT NOT NULL
+    )
+    `)
 const app = express()
 const port = 3000
 
