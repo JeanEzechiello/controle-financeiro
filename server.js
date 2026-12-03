@@ -99,6 +99,20 @@ app.put('/transacoes/:id', (req,res) => {
      res.json({id, descricao, valor, tipo})
 })
 
+app.post('/cadastro', (req, res) => {
+
+    const {email, senha} = req.body
+
+    if(!email || !senha) {
+        return res.status(400).json({erro: 'Email e senha obrigatórios.'})
+    }
+    const hash = bcrypt.hashSync(senha, 10)
+
+    const info = db.prepare('INSERT INTO usuarios (email, senha) VALUES (?, ?)').run(email, hash)
+    res.status(201).json({id: info.lastInsertRowid, email})
+
+})
+
 app.listen(port, () => {
     console.log('Servidor rodando')
 })
