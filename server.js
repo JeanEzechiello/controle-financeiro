@@ -1,7 +1,9 @@
+const secret = require('dotenv').config()
 const express = require('express')
 const Database = require('better-sqlite3')
 const db = new Database('financeiro.db')
 const bcrypt = require('bcrypt')
+const jwt = require('jsonwebtoken')
 db.exec(`
     CREATE TABLE IF NOT EXISTS transacoes(
     id INTEGER PRIMARY KEY AUTOINCREMENT,   
