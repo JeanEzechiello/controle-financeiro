@@ -1,4 +1,4 @@
-const secret = require('dotenv').config()
+require('dotenv').config()
 const express = require('express')
 const Database = require('better-sqlite3')
 const db = new Database('financeiro.db')
@@ -112,7 +112,7 @@ app.post('/cadastro', (req, res) => {
 
     try{
         const info = db.prepare('INSERT INTO usuarios (email, senha) VALUES (?, ?)').run(email, hash)
-        res.status(201).json({id: info.         lastInsertRowid, email})
+        res.status(201).json({id: info.lastInsertRowid, email})
 
     } catch (erro) {
         return res.status(409).json({ erro: 'Email já cadastrado.'})
@@ -137,6 +137,9 @@ app.post('/login', (req, res) => {
     if(!senhaOk){
         return res.status(401).json({ erro: 'Email ou senha inválidos'})
     }
+
+    const token = jwt.sign({id: usuario.id}, process.env.JWT_SECRET, {expiresIn: '1h'})
+    res.json({token})
 })
 
 app.listen(port, () => {
