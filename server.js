@@ -115,8 +115,20 @@ app.post('/cadastro', (req, res) => {
     } catch (erro) {
         return res.status(409).json({ erro: 'Email já cadastrado.'})
     }
-    
+})
 
+app.post('/login', (req, res) => {
+    const {email, senha} = req.body
+
+    if(!email || !senha){
+        return res.status(400).json({ erro: 'Email e senha obrigatórios!'})
+    }
+
+    const usuario = db.prepare('SELECT * FROM usuarios WHERE email = ?').get(email)
+
+    if(!usuario){
+        return res.status(401).json({ erro: 'Email ou senha inválidos'})
+    }
 })
 
 app.listen(port, () => {
