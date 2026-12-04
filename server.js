@@ -129,6 +129,12 @@ app.post('/login', (req, res) => {
     if(!usuario){
         return res.status(401).json({ erro: 'Email ou senha inválidos'})
     }
+
+    const senhaOk = bcrypt.compareSync(senha, usuario.senha)
+
+    if(!senhaOk){
+        return res.status(401).json({ erro: 'Email ou senha inválidos'})
+    }
 })
 
 app.listen(port, () => {
