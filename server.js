@@ -108,8 +108,14 @@ app.post('/cadastro', (req, res) => {
     }
     const hash = bcrypt.hashSync(senha, 10)
 
-    const info = db.prepare('INSERT INTO usuarios (email, senha) VALUES (?, ?)').run(email, hash)
-    res.status(201).json({id: info.lastInsertRowid, email})
+    try{
+        const info = db.prepare('INSERT INTO usuarios (email, senha) VALUES (?, ?)').run(email, hash)
+        res.status(201).json({id: info.         lastInsertRowid, email})
+
+    } catch (erro) {
+        return res.status(409).json({ erro: 'Email já cadastrado.'})
+    }
+    
 
 })
 
