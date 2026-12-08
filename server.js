@@ -71,7 +71,7 @@ app.get('/transacoes', autenticar, (req, res) => {
     res.json(lista)
 })
 
-app.get('/transacoes/:id', (req, res) => {
+app.get('/transacoes/:id', autenticar, (req, res) => {
     const id = Number(req.params.id)
     const transacao = db.prepare('SELECT * FROM transacoes WHERE id = ?').get(id)
     if(!transacao) {
@@ -79,7 +79,7 @@ app.get('/transacoes/:id', (req, res) => {
     }
     res.json(transacao)
 })
-app.post ('/transacoes', (req,res) => {
+app.post ('/transacoes', autenticar, (req,res) => {
    
     const {descricao, valor, tipo} = req.body
 
@@ -93,7 +93,7 @@ app.post ('/transacoes', (req,res) => {
     res.status(201).json(nova)
 })
 
-app.delete('/transacoes/:id', (req,res) => {
+app.delete('/transacoes/:id', autenticar, (req,res) => {
     const id = Number(req.params.id)
     const info = db.prepare('DELETE FROM transacoes WHERE id = ?').run(id)
     if(info.changes === 0 ) {
@@ -102,7 +102,7 @@ app.delete('/transacoes/:id', (req,res) => {
     res.status(204).send()
 })
 
-app.put('/transacoes/:id', (req,res) => {
+app.put('/transacoes/:id', autenticar, (req,res) => {
     const id = Number(req.params.id)
     const {descricao, valor, tipo} = req.body
 
