@@ -66,7 +66,7 @@ app.get('/', (req, res) => {
     res.send('Olá controle financeiro!')
 })
 
-app.get('/transacoes', (req, res) => {
+app.get('/transacoes', autenticar, (req, res) => {
     const lista = db.prepare('SELECT * FROM transacoes').all()
     res.json(lista)
 })
