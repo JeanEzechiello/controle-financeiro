@@ -4,14 +4,6 @@ const Database = require('better-sqlite3')
 const db = new Database('financeiro.db')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
-db.exec(`
-    CREATE TABLE IF NOT EXISTS transacoes(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,   
-    descricao TEXT NOT NULL,
-    valor REAL NOT NULL,
-    tipo TEXT NOT NULL
-    )
-    `)
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS usuarios(
@@ -20,6 +12,18 @@ db.exec(`
     senha TEXT NOT NULL
     )
     `)
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS transacoes(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,   
+    descricao TEXT NOT NULL,
+    valor REAL NOT NULL,
+    tipo TEXT NOT NULL,
+    usuario_id INTEGER NOT NULL,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+    )
+    `)
+
 const app = express()
 const port = 3000
 
