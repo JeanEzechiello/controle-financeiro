@@ -92,7 +92,7 @@ app.post ('/transacoes', autenticar, (req,res) => {
         return res.status(400).json({ erro })
     }
 
-    const info = db.prepare('INSERT INTO transacoes (descricao, valor, tipo) VALUES (?, ?, ?)').run(descricao, valor, tipo)
+    const info = db.prepare('INSERT INTO transacoes (descricao, valor, tipo, usuario_id) VALUES (?, ?, ?, ?)').run(descricao, valor, tipo, req.usuarioId)
     const nova = {id: info.lastInsertRowid, descricao, valor, tipo}
     res.status(201).json(nova)
 })
