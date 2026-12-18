@@ -77,7 +77,7 @@ app.get('/transacoes', autenticar, (req, res) => {
 
 app.get('/transacoes/:id', autenticar, (req, res) => {
     const id = Number(req.params.id)
-    const transacao = db.prepare('SELECT * FROM transacoes WHERE id = ?').get(id)
+    const transacao = db.prepare('SELECT * FROM transacoes WHERE id = ? AND usuario_id = ?').get(id, req.usuarioId)
     if(!transacao) {
         return res.status(404).json({erro: 'Transação não encontrada'})
     }
