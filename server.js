@@ -71,7 +71,7 @@ app.get('/', (req, res) => {
 })
 
 app.get('/transacoes', autenticar, (req, res) => {
-    const lista = db.prepare('SELECT * FROM transacoes').all()
+    const lista = db.prepare('SELECT * FROM transacoes WHERE usuario_id = ?').all(req.usuarioId)
     res.json(lista)
 })
 
