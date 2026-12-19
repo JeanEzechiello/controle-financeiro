@@ -99,7 +99,9 @@ app.post ('/transacoes', autenticar, (req,res) => {
 
 app.delete('/transacoes/:id', autenticar, (req,res) => {
     const id = Number(req.params.id)
-    const info = db.prepare('DELETE FROM transacoes WHERE id = ?').run(id)
+
+    const info = db.prepare('DELETE FROM transacoes WHERE id = ? AND usuario_id = ?').run(id, req.usuarioId)
+
     if(info.changes === 0 ) {
         return res.status(404).json({erro: 'Transação não encontrada'})
     }
